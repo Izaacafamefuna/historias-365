@@ -143,13 +143,13 @@ svg{display:block;width:100%;height:100%;overflow:visible}
 @keyframes estalla{from{transform:scale(2.6) rotate(-70deg);opacity:0}}
 .tarjeta h2{font-size:28px;margin-top:4px}
 .tarjeta p{margin-top:7px;font-size:17px;color:#6c5c74}
-.tarjeta .fila{margin-top:14px}.tarjeta .boton{flex:1}
+.tarjeta .muneca{margin-top:-18px}.tarjeta .fila{margin-top:14px}.tarjeta .boton{flex:1}
 
 /* juegos de mesa */
 .de-mesa{display:flex;flex-direction:column;padding-top:calc(78px + var(--arriba))}
 .charla,.mesa{position:relative;z-index:1}
 .charla{flex:none;display:flex;align-items:flex-end;width:100%;max-width:600px;margin:0 auto;padding:0 16px 0 4px}
-.charla .muneca{flex:none;width:126px}
+.charla .muneca{flex:none;width:126px;margin-top:-22px}
 .globo{position:relative;flex:1;margin-bottom:30px;padding:14px 18px 16px;border-radius:22px;background:var(--hueso);font-size:22px;line-height:1.2;box-shadow:0 5px 0 #0000001f}
 .globo::before{content:"";position:absolute;left:-13px;bottom:18px;width:18px;height:22px;background:var(--hueso);clip-path:polygon(100% 0,0 70%,100% 100%)}
 .mesa{flex:1;min-height:0;display:grid;align-content:center;gap:15px;width:100%;max-width:600px;margin:0 auto;padding:4px 18px calc(26px + var(--abajo));overflow-y:auto}
@@ -202,7 +202,7 @@ svg{display:block;width:100%;height:100%;overflow:visible}
 .cuadro p,.cuadro li,.cambio{font:17px/1.45 var(--leer)}
 .platica .cuadro p{font-family:var(--letra);font-size:20px}
 .recuerda{padding:18px 20px 20px;border-radius:24px;background:var(--sol);font-size:25px;line-height:1.22;text-align:center;text-wrap:balance;box-shadow:0 6px 0 #5a4176}
-.platica .muneca{margin:-10px auto -18px}
+.platica .muneca{margin:-36px auto -18px}
 .pagina .pie{position:sticky;bottom:0;margin-top:auto;padding-inline:0;background:linear-gradient(#0000,#7a5c9a 22px)}
 .estampas{display:grid;grid-template-columns:repeat(3,1fr);gap:15px 12px;padding:18px 14px 22px;border-radius:22px;background:var(--mesa);box-shadow:0 7px 0 #5a4176,inset 0 0 0 5px #fff6}
 .estampa{position:relative;aspect-ratio:.77;display:flex;flex-direction:column;padding:6px 6px 0;border-radius:11px;background:var(--hueso);rotate:var(--r);box-shadow:0 3px 7px #2b214047;overflow:hidden}
@@ -258,7 +258,7 @@ svg{display:block;width:100%;height:100%;overflow:visible}
 .hoja{flex:1}.pie{padding:8px 16px calc(14px + var(--abajo))}
 .juego .campo{inset:0}
 .de-mesa{display:grid;grid-template-columns:minmax(200px,32%) 1fr;align-items:center}
-.charla{flex-direction:column;align-items:center;padding:0 2px 0 14px}.charla .muneca{order:2;height:96px!important}.globo{flex:none;margin:0 0 6px;padding:11px 14px 13px;font-size:18px}.globo::before{display:none}
+.charla{flex-direction:column;align-items:center;padding:0 2px 0 14px}.charla .muneca{order:2;height:96px!important;margin-top:0}.globo{flex:none;margin:0 0 6px;padding:11px 14px 13px;font-size:18px}.globo::before{display:none}
 .mesa{align-self:stretch;max-width:none;padding-bottom:calc(14px + var(--abajo))}
 .mesa.elige,.mesa.orden{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .elige .carta,.orden .carta{flex-direction:column;justify-content:center;gap:4px;min-height:150px;padding:10px 6px 13px;text-align:center;font-size:17px}

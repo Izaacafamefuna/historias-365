@@ -52,10 +52,12 @@
     try { hacer(); } finally { await espera(M.calma ? 30 : 160); telar.classList.remove('cerrado'); ocupado = false; }
   }
   // Lanita en cualquier pantalla: devuelve el elemento y cómo cambiarle la pose.
-  function muneca({ alto = 150, s = 1.1, clase = '', luz = false, dir = 1 } = {}) {
+  // lo que mide Lanita de los pies a la punta cuando brinca, según lo que trae puesto: así nunca se corta
+  const ALTA = { mono: 138, sombrero: 144, corona: 148 };
+  function muneca({ alto = 150, s = 1.1, clase = '', luz = false, dir = 1, mide = 0 } = {}) {
     const el = h('div', { class: 'muneca ' + clase, style: `height:${alto}px`, 'aria-hidden': 'true' }), pp = M.polvo(40); let pose = 'quieta', hasta = 0, L = null, ropa = () => datos.ropa;
     const pon = (p, seg = 1.6) => { pose = p; hasta = (L?.t || 0) + seg; };
-    const arranca = () => { L = M.lienzo(el, { baja: () => { pon('feliz'); fx.beee(); pp.brota(L.W / 2, L.H * .4, 6, { tipo: 'corazon', color: '#e8705a', tam: 7 }); }, mueve: dt => { pp.mueve(dt); if (hasta && L.t > hasta) { pose = 'quieta'; hasta = 0; } }, pinta: (c, L) => { c.clearRect(0, 0, L.W, L.H); if (luz) { const g = c.createRadialGradient(L.W / 2, L.H - 12, 10, L.W / 2, L.H - 12, Math.min(L.W * .42, L.H * .94)); g.addColorStop(0, 'rgba(255,244,205,.55)'); g.addColorStop(1, 'rgba(255,244,205,0)'); c.fillStyle = g; c.save(); c.scale(1, 1); c.fillRect(0, 0, L.W, L.H); c.restore(); } c.fillStyle = 'rgba(43,33,64,.18)'; c.beginPath(); c.ellipse(L.W / 2 - 2, L.H - 14, 46 * s, 8 * s, 0, 0, M.TAU); c.fill(); M.lanita(c, { x: L.W / 2 - 4 * s, y: L.H - 14, s, dir, t: L.t, pose, ropa: ropa(), habla: Voz.suena() && pose === 'quieta' }); pp.pinta(c); } }, { minAlto: alto, minAncho: 90 }); limpia.push(() => L.fin()); };
+    const arranca = () => { L = M.lienzo(el, { baja: () => { pon('feliz'); fx.beee(); pp.brota(L.W / 2, L.H * .4, 6, { tipo: 'corazon', color: '#e8705a', tam: 7 }); }, mueve: dt => { pp.mueve(dt); if (hasta && L.t > hasta) { pose = 'quieta'; hasta = 0; } }, pinta: (c, L) => { const r = ropa(), alas = r === 'alas', k = Math.min(s, (L.H - 17) / (mide || ALTA[r] || 133), (L.W - 4) / (alas ? 150 : 134)); c.clearRect(0, 0, L.W, L.H); if (luz) { const g = c.createRadialGradient(L.W / 2, L.H - 12, 10, L.W / 2, L.H - 12, Math.min(L.W * .42, L.H * .94)); g.addColorStop(0, 'rgba(255,244,205,.55)'); g.addColorStop(1, 'rgba(255,244,205,0)'); c.fillStyle = g; c.save(); c.scale(1, 1); c.fillRect(0, 0, L.W, L.H); c.restore(); } c.fillStyle = 'rgba(43,33,64,.18)'; c.beginPath(); c.ellipse(L.W / 2 + (alas ? 8 : 0) * k, L.H - 14, 46 * k, 8 * k, 0, 0, M.TAU); c.fill(); M.lanita(c, { x: L.W / 2 + (alas ? 7 : -1) * k, y: L.H - 14, s: k, dir, t: L.t, pose, ropa: r, habla: Voz.suena() && pose === 'quieta' }); pp.pinta(c); } }, { minAlto: alto, minAncho: 90 }); limpia.push(() => L.fin()); };
     return { el, arranca, pon, viste: f => ropa = f, pp, get L() { return L; } };
   }
 
@@ -146,7 +148,7 @@
     fx.premio(); M.fiesta(); Voz.sola(texto);
     setTimeout(() => {
       if (!sec.isConnected) return; const fin = i + 1 >= x.juegos.length, st = estrellas(i); st.children[i].classList.add('nueva'); setTimeout(() => { st.children[i].classList.add('on'); fx.estrella(4 + i); }, 420);
-      const lani = muneca({ alto: 132, s: 1.12 });
+      const lani = muneca({ alto: 150, s: 1.12 });
       const c = h('div', { class: 'cartel', role: 'dialog', 'aria-label': texto }, h('div', { class: 'tarjeta' }, st, lani.el, h('h2', { tabindex: '-1' }, texto), puntos ? h('p', {}, `Juntaste ${puntos} estrellitas.${rec && puntos ? ' ¡Tu mejor marca!' : ` Tu mejor marca: ${datos.records[x.juegos[i].tipo]}.`}`) : null,
         h('div', { class: 'fila' }, redondo('otra', 'Jugar otra vez', () => jugar(x, i), 'grande'), boton('Seguir', () => { if (!fin) jugar(x, i + 1); else telon(() => platicar(x)); }, { icFin: 'sigue', clase: 'llama' }))));
       sec.append(c); lani.arranca(); lani.pon('feliz', 60); c.querySelector('h2').focus({ preventScroll: true });
@@ -171,7 +173,7 @@
     const L = M.lienzo(caja, { pinta: (c, L) => { const { W, H, t } = L, y = Math.min(214, H * .27); M.cielo(c, W, H, cielo, cielo, 0, y + 30); M.chispas(c, W, y, t, noche); if (!noche) M.rayos(c, W * .3, y, W, t, '#fffdf7', .2); M.cerro(c, W, H, u => y - 52 + M.onda(u, 3, 20, 90), S[0], { sombra: .07 }); M.cerro(c, W, H, u => y - 18 + M.onda(u, 1, 9, 80), S[1], { sombra: .09 }); M.cerro(c, W, H, u => y + 26 + M.onda(u, 4, 7, 70), S[2]); } }, { minAlto: 600 }); limpia.push(() => L.fin());
   }
   function mesa(x, i, j) {
-    Sonido.musica('mundo'); const m = mando(x, i, j), campo = h('div', { class: 'mesa ' + j.tipo }), lani = muneca({ alto: 118, s: .98 }), globo = h('p', { class: 'globo', 'aria-live': 'polite' }, j.q); let ganado = false;
+    Sonido.musica('mundo'); const m = mando(x, i, j), campo = h('div', { class: 'mesa ' + j.tipo }), lani = muneca({ alto: 140, s: .98 }), globo = h('p', { class: 'globo', 'aria-live': 'polite' }, j.q); let ganado = false;
     const fondo = h('div', { class: 'campo' }), sec = h('section', { class: 'juego de-mesa' }, fondo, m.el, h('div', { class: 'charla' }, lani.el, globo), campo);
     const cara = o => o.num ? h('span', { class: 'dib numero', 'aria-hidden': 'true' }, String(o.num)) : dibujo(o.d);
     const gana = (t = '¡Muy bien!') => { if (ganado) return; ganado = true; m.barra(1); lani.pon('feliz', 9); campo.classList.add('listo'); setTimeout(() => sec.isConnected && gano(x, i, sec, { texto: t }), 650); };
@@ -203,7 +205,7 @@
 
   /* ---------- final: platicar, sobre y álbum ---------- */
   function platicar(x) {
-    Sonido.musica('cuna'); const primera = !datos.hechas.includes(x.n), lani = muneca({ alto: 150, s: 1.2 });
+    Sonido.musica('cuna'); const primera = !datos.hechas.includes(x.n), lani = muneca({ alto: 176, s: 1.2 });
     entra(h('section', { class: 'pagina platica' }, h('header', { class: 'cabeza' }, redondo('cerrar', 'Volver a tu mundo', sale), h('h2', { tabindex: '-1', 'data-foco': true }, 'Para platicar juntos')), h('p', { class: 'recuerda' }, x.R), lani.el,
       h('div', { class: 'cuadro' }, h('h3', {}, 'Pregunta'), h('p', {}, x.P)), h('div', { class: 'cuadro' }, h('h3', {}, 'Oración'), h('p', {}, x.O)),
       h('footer', { class: 'pie' }, Voz.hay() ? redondo('voz', 'Escuchar', () => Voz.decir([x.R, x.P, ...parte(x.O)]), 'grande') : null, primera ? boton('Abrir mi sobre', () => sobre(x), { clase: 'sol' }) : boton('Ver mi mundo', sale, { icFin: 'sigue' }))));
@@ -246,9 +248,9 @@
     entra(sec); if (nueva) { setTimeout(() => { hoja.querySelector('.llega')?.scrollIntoView({ block: 'center' }); }, 30); setTimeout(() => { if (sec.isConnected) { fx.pega(); M.fiesta(50); } }, M.calma ? 50 : 720); setTimeout(() => sec.isConnected && Voz.sola(ya.size === H.length ? '¡Llenaste tu álbum!' : `Ya tienes ${ya.size === 1 ? 'una estampa' : ya.size + ' estampas'}.`), 1300); }
   }
   function ropero(nueva) {
-    const lani = muneca({ alto: 250, s: 2.05, clase: 'espejo' }), lista = h('div', { class: 'prendas' });
+    const lani = muneca({ alto: 276, s: 2.05, clase: 'espejo', mide: 148 }), lista = h('div', { class: 'prendas' });
     const pinta = () => lista.replaceChildren(...[{ id: null, nombre: 'Sin nada', pide: 0 }, ...ROPA].map(r => { const ok = ganada(r), cv = h('span', { class: 'mini' }); const b = h('button', { class: 'prenda' + (ok ? '' : ' falta') + (datos.ropa === r.id ? ' puesta' : '') + (nueva && r.id === nueva.id ? ' nueva' : ''), 'aria-pressed': String(datos.ropa === r.id), 'aria-label': ok ? r.nombre : `${r.nombre}. Se abre con ${r.pide} estrellas`, onclick: () => { if (!ok) { fx.mal(); const f = r.pide - cuantas(); Voz.sola(`Te ${f === 1 ? 'falta una estrella' : `faltan ${f} estrellas`}.`); return; } fx.pega(); datos.ropa = r.id; guarda(); lani.pon('feliz', 1.2); lani.L && lani.pp.brota(lani.L.W / 2, lani.L.H * .45, 14); pinta(); if (r.id) Voz.sola(r.nombre); } }, cv, h('span', { class: 'nombre' }, ok ? r.nombre : [icono('candado'), `${r.pide} ★`]));
-      requestAnimationFrame(() => { const c0 = document.createElement('canvas'); c0.width = c0.height = 150; const c = c0.getContext('2d'); M.lanita(c, { x: 72, y: 138, s: 1.16, t: 1, ropa: r.id }); if (!ok) { c.globalCompositeOperation = 'source-atop'; c.fillStyle = 'rgba(214,201,176,.86)'; c.fillRect(0, 0, 150, 150); } cv.append(c0); }); return b; }));
+      requestAnimationFrame(() => { const c0 = document.createElement('canvas'); c0.width = c0.height = 150; const c = c0.getContext('2d'); const alas = r.id === 'alas', k = Math.min(1.16, 136 / ((ALTA[r.id] || 133) - 19), 146 / (alas ? 150 : 134)); M.lanita(c, { x: 75 + (alas ? 7 : -1) * k, y: 141, s: k, t: 1, ropa: r.id }); if (!ok) { c.globalCompositeOperation = 'source-atop'; c.fillStyle = 'rgba(214,201,176,.86)'; c.fillRect(0, 0, 150, 150); } cv.append(c0); }); return b; }));
     if (nueva) { datos.ropa = nueva.id; guarda(); }
     entra(h('section', { class: 'pagina guardarropa' }, cabeza(nueva ? `¡Ganaste: ${nueva.nombre.toLowerCase()}!` : 'El ropero de Lanita', h('span', { class: 'cuenta' }, dibujo('chispa'), String(cuantas()))), lani.el, lista, nueva ? h('footer', { class: 'pie' }, boton('Ver mi mundo', sale, { icFin: 'sigue' })) : null)); pinta(); lani.arranca(); lani.pon('feliz', 1.6); if (nueva) { fx.premio(); Voz.sola(`Lanita ganó ${nueva.nombre.toLowerCase()}.`); }
   }
