@@ -1,0 +1,18 @@
+{
+  "name": "365 Historias de la Biblia para Niños",
+  "short_name": "365 Historias",
+  "description": "Una historia, tres juegos y una estrella cada día.",
+  "lang": "es-MX",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#2b2140",
+  "theme_color": "#2b2140",
+  "icons": [
+    {"src": "icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
