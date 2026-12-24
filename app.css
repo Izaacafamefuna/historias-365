@@ -53,8 +53,9 @@ svg{display:block;width:100%;height:100%}
 @keyframes llega{from{transform:scale(0)}}
 .llega:not([data-nombre]):not(.luz){animation:sube .9s ease-out both}
 @keyframes sube{from{transform:translateY(240px)}}
-.luz.llega{animation:enciende 1.6s ease-in-out both}
-@keyframes enciende{from{clip-path:circle(0 at 195px 200px)}to{clip-path:circle(520px at 195px 200px)}}
+.luz.llega{animation:enciende 1.8s ease-in-out backwards}
+/* el cielo mide 1200x1200 y empieza en -400,-700: este punto es el centro del mundo */
+@keyframes enciende{from{clip-path:circle(0 at 595px 990px)}to{clip-path:circle(700px at 595px 990px)}}
 .panel{position:relative;background:var(--noche);color:var(--blanco);padding:14px 16px calc(18px + env(safe-area-inset-bottom));border-top:4px solid var(--linea)}
 .dias{display:flex;gap:6px;justify-content:space-between}
 .dia{flex:1;max-width:52px;aspect-ratio:1;padding:0;border:3px solid #7a6a97;border-radius:50%;background:transparent;color:#d9cfee;font-weight:700;font-size:19px;display:grid;place-items:center}
