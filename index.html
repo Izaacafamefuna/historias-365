@@ -4,29 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>365 Historias de la Biblia para Niños</title>
-<meta name="description" content="Tu niño escucha la historia del día, responde tres juegos y va encendiendo su propio mundo.">
+<meta name="description" content="Un teatro de papel que tu niño pinta jugando: escucha la historia, juega y gana estampas.">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website">
 <meta property="og:title" content="365 Historias de la Biblia para Niños">
-<meta property="og:description" content="Escucha la historia, juega y enciende tu mundo.">
+<meta property="og:description" content="Escucha la historia, juega y pinta tu mundo.">
 <meta property="og:url" content="https://izaacafamefuna.github.io/historias-365/">
 <meta property="og:image" content="https://izaacafamefuna.github.io/historias-365/icono-512.png">
 <meta property="og:locale" content="es_MX">
-<meta name="theme-color" content="#2b2140">
+<meta name="theme-color" content="#b94b3c">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icono-192.png">
 <link rel="apple-touch-icon" href="icono-180.png">
+<link rel="preload" href="lanita.woff" as="font" type="font/woff" crossorigin>
 <meta name="apple-mobile-web-app-title" content="365 Historias">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="stylesheet" href="dibujos.css">
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
+<div id="telon" class="cerrado" aria-hidden="true"><i></i><i></i><b></b></div>
 <main id="app"></main>
 <div id="aviso" class="solo-lector" aria-live="polite"></div>
 <noscript>Esta aplicación necesita JavaScript para funcionar.</noscript>
 <script src="datos.js"></script>
+<script src="motor.js"></script>
+<script src="sonido.js"></script>
 <script src="mundo.js"></script>
+<script src="escenas.js"></script>
+<script src="juegos.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

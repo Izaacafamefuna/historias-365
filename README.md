@@ -1,6 +1,6 @@
 # 365 Historias de la Biblia para Niños
 
-App web para niños de 4 a 9 años: una historia corta, tres juegos y una estrella. Versión de prueba con 7 historias.
+App web para niños de 4 a 9 años: un teatro de papel que el niño pinta jugando. Cada historia se escucha, se juega (tres juegos) y termina con una estampa. Versión de prueba con 7 historias.
 
 Abrir: https://izaacafamefuna.github.io/historias-365/
 
