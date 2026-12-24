@@ -32,7 +32,8 @@
   try { const g = JSON.parse(localStorage.getItem(LLAVE) || '{}'); if (g.voz === false && !('efectos' in g)) g.efectos = g.musica = false; datos = { ...datos, ...g }; } catch { }
   if (!Array.isArray(datos.hechas)) datos.hechas = []; if (!Array.isArray(datos.dias)) datos.dias = []; for (const k of ['estrellas', 'records']) if (!datos[k] || typeof datos[k] !== 'object') datos[k] = {};
   datos.hechas = datos.hechas.filter(n => POR.has(n)); for (const n of datos.hechas) datos.estrellas[n] ??= 3;
-  const guarda = () => { try { localStorage.setItem(LLAVE, JSON.stringify(datos)); } catch { } };
+  const PRUEBA = new URLSearchParams(location.search).has('prueba'); // en modo de prueba no se guarda nada en el teléfono
+  const guarda = () => { if (PRUEBA) return; try { localStorage.setItem(LLAVE, JSON.stringify(datos)); } catch { } };
   const hechas = () => new Set(datos.hechas), siguiente = () => H.find(x => !datos.hechas.includes(x.n)), abierta = n => datos.todas || datos.hechas.includes(n) || siguiente()?.n === n;
   const cuantas = () => Object.values(datos.estrellas).reduce((a, b) => a + b, 0);
   const fecha = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -165,7 +166,7 @@
     };
     const esc = Juegos[j.tipo](J, j); await M.carga(esc.claves || []); if (!sec.isConnected) return;
     const L = M.lienzo(campo, { ...esc, baja: (p, L) => { if (!J.tocado) { J.tocado = true; sec.classList.add('jugando'); } if (!ganado) esc.baja?.(p, L); }, mueve: (dt, L) => { J.pp.mueve(dt); esc.mueve?.(dt, L); } }, { minAlto: 600 }); esc.alCargar?.(L);
-    J.L = L; if (new URLSearchParams(location.search).has('prueba')) window.__J = { J, L, esc }; limpia.push(() => L.fin()); setTimeout(() => sec.isConnected && !ganado && Voz.sola(j.q), 350);
+    J.L = L; if (PRUEBA) window.__J = { J, L, esc }; limpia.push(() => L.fin()); setTimeout(() => sec.isConnected && !ganado && Voz.sola(j.q), 350);
   }
   // El fondo de las cartas: el mismo mundo de papel, con el color de la historia.
   function paisaje(caja, x) {
@@ -277,8 +278,8 @@
   }
 
   if (history.state?.dentro) history.replaceState(null, '');
-  // Con ?prueba la app abre muda y deja sus pantallas a la mano para probarlas.
-  const q = new URLSearchParams(location.search); if (q.has('prueba')) { Object.assign(datos, { voz: false, efectos: false, musica: false }); ajustaSonido(); window.__app = { cuento, jugar, platicar, sobre, album, ropero, papas, verMundo, POR, get datos() { return datos; }, set datos(v) { datos = v; }, abre: () => { telar.classList.remove('cerrado'); }, vuelve: n => { alVolver = n; elegido = n; verMundo(); }, guarda }; }
+  // Con ?prueba la app abre muda, no guarda avance y deja sus pantallas a la mano para probarlas.
+  if (PRUEBA) { Object.assign(datos, { voz: false, efectos: false, musica: false }); ajustaSonido(); window.__app = { cuento, jugar, platicar, sobre, album, ropero, papas, verMundo, POR, get datos() { return datos; }, set datos(v) { datos = v; }, abre: () => { telar.classList.remove('cerrado'); }, vuelve: n => { alVolver = n; elegido = n; verMundo(); }, guarda }; }
   (document.fonts?.load ? document.fonts.load('20px Lanita') : Promise.resolve()).catch(() => { }).then(portada);
   if ('serviceWorker' in navigator && location.protocol !== 'file:') addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => { }));
 })();
